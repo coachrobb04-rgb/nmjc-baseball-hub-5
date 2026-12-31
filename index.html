@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NMJC Thunderbirds Baseball Hub</title>
+  <style>
+    :root {
+      --crimson: #b81d24;
+      --crimson-dark: #7d1016;
+      --gold: #f2b705;
+      --turquoise: #00a8b5;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --ink: #16202a;
+      --muted: #5c6b7a;
+      --border: #dce3ea;
+      --bullpen: #cfe8ff;
+      --bullpen-ink: #0c4a8a;
+      --recovery: #e7dcff;
+      --recovery-ink: #4d2299;
+      --light-catch: #fff3b0;
+      --light-catch-ink: #6e5200;
+      --long-toss: #d4f5dc;
+      --long-toss-ink: #166534;
+      --live: #ffd6d6;
+      --live-ink: #991b1b;
+      --off: #f1f5f9;
+      --off-ink: #475569;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    header {
+      background: linear-gradient(120deg, var(--crimson-dark) 0%, var(--crimson) 62%, #1d3557 100%);
+      color: #fff;
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+
+    .badge {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--turquoise); border: 2px solid var(--gold);
+      display: grid; place-items: center; font-weight: 900; font-size: 16px; color: #fff;
+    }
+
+    .brand h1 { margin: 0; font-size: 1.35rem; line-height: 1.15; }
+    .brand p { margin: 3px 0 0; font-size: 0.88rem; color: #ffe9a8; }
+
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .sync-pill {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+    .dot.ok { background: #22c55e; }
+    .dot.err { background: #fb7185; }
+
+    button, select, input, textarea { font: inherit; }
+
+    .btn {
+      border: none; border-radius: 8px; padding: 8px 13px;
+      cursor: pointer; font-weight: 600; font-size: 0.88rem;
+    }
+    .btn-gold { background: var(--gold); color: #16202a; }
+    .btn-turquoise { background: var(--turquoise); color: #fff; }
+    .btn-crimson { background: var(--crimson); color: #fff; }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 20px 24px 48px; }
+
+    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+
+    .tab-btn {
+      background: var(--card); color: var(--ink); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 12px; font-size: 1.1rem; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .toolbar input, .toolbar select {
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; min-width: 190px;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left
